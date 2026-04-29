@@ -1,0 +1,5 @@
+name: Find pip install command for browser-magic-catch
+task: Find the pip installation command for the browser-magic-catch repo
+judge_context:
+  - The output must include the command ('pip install browser-magic-catch') 
+max_steps: 10
