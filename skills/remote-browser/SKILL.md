@@ -14,7 +14,7 @@ This skill is for agents running on **sandboxed remote machines** (cloud VMs, CI
 browser-magic-catch doctor    # Verify installation
 ```
 
-For setup details, see https://github.com/browser-use/browser-use/blob/main/browser_use/skill_cli/README.md
+For setup details, see https://github.com/browser-use/browser-use/blob/main/browser_agent/skill_cli/README.md
 
 ## Core Workflow
 

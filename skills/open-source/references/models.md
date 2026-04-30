@@ -57,7 +57,7 @@ Based on our [benchmark of real-world browser tasks](https://browser-use.com/pos
 Optimized for browser automation — highest accuracy, fastest speed, lowest token cost.
 
 ```python
-from browser_use import Agent, ChatBrowserUse
+from browser_agent import Agent, ChatBrowserUse
 
 llm = ChatBrowserUse()                    # bu-latest (default)
 llm = ChatBrowserUse(model='bu-2-0')      # Premium model
@@ -75,7 +75,7 @@ llm = ChatBrowserUse(model='bu-2-0')      # Premium model
 ## OpenAI
 
 ```python
-from browser_use import Agent, ChatOpenAI
+from browser_agent import Agent, ChatOpenAI
 
 llm = ChatOpenAI(model="gpt-5")
 ```
@@ -87,7 +87,7 @@ Supports custom `base_url` for OpenAI-compatible APIs.
 ## Anthropic
 
 ```python
-from browser_use import Agent, ChatAnthropic
+from browser_agent import Agent, ChatAnthropic
 
 llm = ChatAnthropic(model='claude-sonnet-4-6', temperature=0.0)
 ```
@@ -99,7 +99,7 @@ Coordinate clicking is automatically enabled for `claude-sonnet-4-*` and `claude
 ## Google Gemini
 
 ```python
-from browser_use import Agent, ChatGoogle
+from browser_agent import Agent, ChatGoogle
 
 llm = ChatGoogle(model="gemini-2.5-flash")
 llm = ChatGoogle(model="gemini-3-pro-preview")
@@ -116,7 +116,7 @@ Note: `GEMINI_API_KEY` is deprecated, use `GOOGLE_API_KEY`.
 Supports the Responses API for codex and computer-use models.
 
 ```python
-from browser_use import Agent, ChatAzureOpenAI
+from browser_agent import Agent, ChatAzureOpenAI
 
 llm = ChatAzureOpenAI(
     model="gpt-5",
@@ -131,12 +131,12 @@ llm = ChatAzureOpenAI(
 ## AWS Bedrock
 
 ```python
-from browser_use import Agent, ChatAWSBedrock
+from browser_agent import Agent, ChatAWSBedrock
 
 llm = ChatAWSBedrock(model="us.anthropic.claude-sonnet-4-20250514-v1:0", region="us-east-1")
 
 # Or via Anthropic wrapper
-from browser_use import ChatAnthropicBedrock
+from browser_agent import ChatAnthropicBedrock
 llm = ChatAnthropicBedrock(model="us.anthropic.claude-sonnet-4-20250514-v1:0", aws_region="us-east-1")
 ```
 
@@ -147,7 +147,7 @@ Supports profiles, IAM roles, SSO via standard AWS credential chain. Install wit
 ## DeepSeek
 
 ```python
-from browser_use import Agent, ChatDeepSeek
+from browser_agent import Agent, ChatDeepSeek
 
 llm = ChatDeepSeek(model="deepseek-chat")
 ```
@@ -157,7 +157,7 @@ llm = ChatDeepSeek(model="deepseek-chat")
 ## Mistral
 
 ```python
-from browser_use import Agent, ChatMistral
+from browser_agent import Agent, ChatMistral
 
 llm = ChatMistral(model="mistral-large-latest")
 ```
@@ -167,7 +167,7 @@ llm = ChatMistral(model="mistral-large-latest")
 ## Groq
 
 ```python
-from browser_use import Agent, ChatGroq
+from browser_agent import Agent, ChatGroq
 
 llm = ChatGroq(model="meta-llama/llama-4-maverick-17b-128e-instruct")
 ```
@@ -177,7 +177,7 @@ llm = ChatGroq(model="meta-llama/llama-4-maverick-17b-128e-instruct")
 ## Cerebras
 
 ```python
-from browser_use import Agent, ChatCerebras
+from browser_agent import Agent, ChatCerebras
 
 llm = ChatCerebras(model="llama3.3-70b")
 ```
@@ -187,7 +187,7 @@ llm = ChatCerebras(model="llama3.3-70b")
 ## Ollama (Local)
 
 ```python
-from browser_use import Agent, ChatOllama
+from browser_agent import Agent, ChatOllama
 
 llm = ChatOllama(model="llama3", num_ctx=32000)
 ```
@@ -199,7 +199,7 @@ llm = ChatOllama(model="llama3", num_ctx=32000)
 Access 300+ models from any provider through a single API.
 
 ```python
-from browser_use import Agent, ChatOpenRouter
+from browser_agent import Agent, ChatOpenRouter
 
 llm = ChatOpenRouter(model="anthropic/claude-sonnet-4-6")
 ```
@@ -211,7 +211,7 @@ llm = ChatOpenRouter(model="anthropic/claude-sonnet-4-6")
 Proxy to multiple providers with automatic fallback:
 
 ```python
-from browser_use import Agent, ChatVercel
+from browser_agent import Agent, ChatVercel
 
 llm = ChatVercel(
     model='anthropic/claude-sonnet-4-6',
@@ -228,7 +228,7 @@ llm = ChatVercel(
 ## OCI (Oracle)
 
 ```python
-from browser_use import Agent, ChatOCIRaw
+from browser_agent import Agent, ChatOCIRaw
 
 llm = ChatOCIRaw(
     model="meta.llama-3.1-70b-instruct",
@@ -244,7 +244,7 @@ Requires `~/.oci/config` setup and `pip install "browser-magic-catch[oci]"`. [Av
 Requires separate install (`pip install litellm`).
 
 ```python
-from browser_use.llm.litellm import ChatLiteLLM
+from browser_agent.llm.litellm import ChatLiteLLM
 
 llm = ChatLiteLLM(model="openai/gpt-5")
 llm = ChatLiteLLM(model="anthropic/claude-sonnet-4-6")

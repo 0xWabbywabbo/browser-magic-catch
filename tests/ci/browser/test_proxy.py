@@ -3,9 +3,9 @@ from typing import Any
 
 import pytest
 
-from browser_use.browser import BrowserProfile, BrowserSession
-from browser_use.browser.profile import ProxySettings
-from browser_use.config import CONFIG
+from browser_agent.browser import BrowserProfile, BrowserSession
+from browser_agent.browser.profile import ProxySettings
+from browser_agent.config import CONFIG
 
 
 def test_chromium_args_include_proxy_flags():

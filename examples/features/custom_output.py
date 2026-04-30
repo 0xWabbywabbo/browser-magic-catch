@@ -16,7 +16,7 @@ load_dotenv()
 
 from pydantic import BaseModel
 
-from browser_use import Agent, ChatOpenAI
+from browser_agent import Agent, ChatOpenAI
 
 
 class Post(BaseModel):

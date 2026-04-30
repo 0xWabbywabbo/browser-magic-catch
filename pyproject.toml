@@ -94,11 +94,11 @@ Telemetry = "https://docs.browser-use.com/development/monitoring/telemetry"
 "Privacy Policy" = "https://browser-use.com/privacy/"
 
 [project.scripts]
-browser-magic-catch = "browser_use.skill_cli.main:main"  # Fast CLI for browser automation
-browseruse = "browser_use.skill_cli.main:main"  # Alias for browser-magic-catch
-bu = "browser_use.skill_cli.main:main"  # Alias for browser-magic-catch
-browser = "browser_use.skill_cli.main:main"  # Alias for browser-magic-catch
-browser-magic-catch-tui = "browser_use.cli:main"  # Legacy TUI interface
+browser-magic-catch = "browser_agent.skill_cli.main:main"  # Fast CLI for browser automation
+browseruse = "browser_agent.skill_cli.main:main"  # Alias for browser-magic-catch
+bu = "browser_agent.skill_cli.main:main"  # Alias for browser-magic-catch
+browser = "browser_agent.skill_cli.main:main"  # Alias for browser-magic-catch
+browser-magic-catch-tui = "browser_agent.cli:main"  # Legacy TUI interface
 
 [build-system]
 requires = ["hatchling"]
@@ -136,7 +136,7 @@ skip-magic-trailing-comma = false
 
 [tool.pyright]
 typeCheckingMode = "basic"
-include = ["browser_use", "examples", "tests"]
+include = ["browser_agent", "examples", "tests"]
 exclude = [
     ".venv/",
     ".venv*/",
@@ -149,11 +149,11 @@ exclude = [
     "debug/*",
     "tests/scripts/*",
     "tests/old/*",
-    "browser_use/dom/playground/*",
+    "browser_agent/dom/playground/*",
     "examples/use-cases/onepassword.py",
-    "browser_use/llm/oci_raw/*",
-    "browser_use/llm/tests/test_chat_models.py",
-    "browser_use/llm/tests/test_single_step.py",
+    "browser_agent/llm/oci_raw/*",
+    "browser_agent/llm/tests/test_chat_models.py",
+    "browser_agent/llm/tests/test_single_step.py",
     "product_extraction.py",
     "discover/",
     "list/",
@@ -165,13 +165,13 @@ reportMissingTypeStubs = false
 
 [tool.hatch.build]
 include = [
-    "browser_use/**/*.py",
-    "!browser_use/**/tests/*.py",
-    "!browser_use/**/tests.py",
-	"browser_use/agent/system_prompts/*.md",
-    "browser_use/cli_templates/*.py",
-    "browser_use/py.typed",
-    "browser_use/dom/**/*.js",
+    "browser_agent/**/*.py",
+    "!browser_agent/**/tests/*.py",
+    "!browser_agent/**/tests.py",
+	"browser_agent/agent/system_prompts/*.md",
+    "browser_agent/cli_templates/*.py",
+    "browser_agent/py.typed",
+    "browser_agent/dom/**/*.js",
     "!tests/**/*.py",
     "!debug/*",
 ]

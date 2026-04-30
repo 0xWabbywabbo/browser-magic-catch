@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from browser_use import Agent, ChatOpenAI
+from browser_agent import Agent, ChatOpenAI
 
 # This uses a bigger model for the planning
 # And a smaller model for the page content extraction

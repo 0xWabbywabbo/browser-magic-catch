@@ -17,8 +17,8 @@ from typing import Any
 
 import pytest
 
-from browser_use.agent.views import ActionModel, ActionResult
-from browser_use.tools.service import Tools
+from browser_agent.agent.views import ActionModel, ActionResult
+from browser_agent.tools.service import Tools
 
 
 class _StubActionModel(ActionModel):
@@ -122,7 +122,7 @@ async def test_act_rejects_invalid_action_timeout_override():
 
 def test_default_action_timeout_accommodates_extract_action():
 	"""The module-level default must sit above extract's 120s LLM inner cap."""
-	from browser_use.tools.service import _DEFAULT_ACTION_TIMEOUT_S
+	from browser_agent.tools.service import _DEFAULT_ACTION_TIMEOUT_S
 
 	# extract action uses page_extraction_llm.ainvoke(..., timeout=120.0); the
 	# outer per-action cap must not truncate it.
@@ -134,7 +134,7 @@ def test_default_action_timeout_accommodates_extract_action():
 
 @pytest.fixture
 def _restore_service_module():
-	"""Reload browser_use.tools.service without any env override on teardown.
+	"""Reload browser_agent.tools.service without any env override on teardown.
 
 	Tests in this file intentionally reload the module with BROWSER_USE_ACTION_TIMEOUT_S
 	set to various values; without this fixture, the last reload's default leaks into
@@ -143,7 +143,7 @@ def _restore_service_module():
 	import importlib
 	import os
 
-	import browser_use.tools.service as svc_module
+	import browser_agent.tools.service as svc_module
 
 	yield svc_module
 	os.environ.pop('BROWSER_USE_ACTION_TIMEOUT_S', None)

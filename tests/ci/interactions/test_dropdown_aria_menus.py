@@ -1,10 +1,10 @@
 import pytest
 from pytest_httpserver import HTTPServer
 
-from browser_use.agent.views import ActionResult
-from browser_use.browser import BrowserSession
-from browser_use.browser.profile import BrowserProfile
-from browser_use.tools.service import Tools
+from browser_agent.agent.views import ActionResult
+from browser_agent.browser import BrowserSession
+from browser_agent.browser.profile import BrowserProfile
+from browser_agent.tools.service import Tools
 
 
 @pytest.fixture(scope='session')
@@ -154,7 +154,7 @@ class TestARIAMenuDropdown:
 		await tools.navigate(url=f'{base_url}/aria-menu', new_tab=False, browser_session=browser_session)
 
 		# Wait for the page to load
-		from browser_use.browser.events import NavigationCompleteEvent
+		from browser_agent.browser.events import NavigationCompleteEvent
 
 		await browser_session.event_bus.expect(NavigationCompleteEvent, timeout=10.0)
 
@@ -190,7 +190,7 @@ class TestARIAMenuDropdown:
 		await tools.navigate(url=f'{base_url}/aria-menu', new_tab=False, browser_session=browser_session)
 
 		# Wait for the page to load
-		from browser_use.browser.events import NavigationCompleteEvent
+		from browser_agent.browser.events import NavigationCompleteEvent
 
 		await browser_session.event_bus.expect(NavigationCompleteEvent, timeout=10.0)
 
@@ -229,7 +229,7 @@ class TestARIAMenuDropdown:
 		await tools.navigate(url=f'{base_url}/aria-menu', new_tab=False, browser_session=browser_session)
 
 		# Wait for the page to load
-		from browser_use.browser.events import NavigationCompleteEvent
+		from browser_agent.browser.events import NavigationCompleteEvent
 
 		await browser_session.event_bus.expect(NavigationCompleteEvent, timeout=10.0)
 

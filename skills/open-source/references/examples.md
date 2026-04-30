@@ -14,7 +14,7 @@
 Maximize speed with optimized config:
 
 ```python
-from browser_use import Agent, Browser, BrowserProfile, ChatGroq
+from browser_agent import Agent, Browser, BrowserProfile, ChatGroq
 
 # Fast LLM (Groq or Gemini Flash Lite)
 llm = ChatGroq(model="meta-llama/llama-4-maverick-17b-128e-instruct")
@@ -48,7 +48,7 @@ Run multiple agents concurrently:
 
 ```python
 import asyncio
-from browser_use import Agent, Browser, ChatBrowserUse
+from browser_agent import Agent, Browser, ChatBrowserUse
 
 async def run_task(task: str, index: int):
     browser = Browser(user_data_dir=f'./temp-profile-{index}')
@@ -75,7 +75,7 @@ Each agent gets its own browser with a separate profile to avoid conflicts.
 Chain tasks in a persistent browser session:
 
 ```python
-from browser_use import Agent, Browser, ChatBrowserUse
+from browser_agent import Agent, Browser, ChatBrowserUse
 
 browser = Browser(keep_alive=True)
 await browser.start()
@@ -140,7 +140,7 @@ Share Chrome between Playwright and Browser-Magic-Catch via CDP:
 ```python
 import subprocess
 from playwright.async_api import async_playwright
-from browser_use import Agent, Browser, Tools, ChatBrowserUse
+from browser_agent import Agent, Browser, Tools, ChatBrowserUse
 
 # 1. Start Chrome with remote debugging
 proc = subprocess.Popen([

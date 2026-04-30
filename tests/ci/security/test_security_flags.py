@@ -2,7 +2,7 @@
 
 import tempfile
 
-from browser_use.browser.profile import BrowserProfile
+from browser_agent.browser.profile import BrowserProfile
 
 
 class TestBrowserProfileDisableSecurity:

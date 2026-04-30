@@ -3,7 +3,7 @@
 # 3. In a new terminal, install the model you want to use: `ollama pull llama3.1:8b` (this has 4.9GB)
 
 
-from browser_use import Agent, ChatOllama
+from browser_agent import Agent, ChatOllama
 
 llm = ChatOllama(model='llama3.1:8b')
 

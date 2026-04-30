@@ -18,8 +18,8 @@ load_dotenv()
 import httpx
 from pydantic import BaseModel
 
-from browser_use import Agent, ChatOpenAI, Tools
-from browser_use.agent.views import ActionResult
+from browser_agent import Agent, ChatOpenAI, Tools
+from browser_agent.agent.views import ActionResult
 
 
 class Profile(BaseModel):

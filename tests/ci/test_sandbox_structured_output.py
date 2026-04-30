@@ -8,8 +8,8 @@ through serialization/deserialization.
 
 from pydantic import BaseModel
 
-from browser_use.agent.views import ActionResult, AgentHistory, AgentHistoryList, BrowserStateHistory
-from browser_use.sandbox.sandbox import _parse_with_type_annotation
+from browser_agent.agent.views import ActionResult, AgentHistory, AgentHistoryList, BrowserStateHistory
+from browser_agent.sandbox.sandbox import _parse_with_type_annotation
 
 
 class ExtractedData(BaseModel):

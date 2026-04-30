@@ -1,15 +1,15 @@
 import pytest
 from pydantic import BaseModel, Field
 
-from browser_use.agent.message_manager.service import MessageManager
-from browser_use.agent.views import ActionResult, AgentOutput, AgentStepInfo, MessageManagerState
-from browser_use.browser.views import BrowserStateSummary
-from browser_use.dom.views import SerializedDOMState
-from browser_use.filesystem.file_system import FileSystem
-from browser_use.llm import SystemMessage, UserMessage
-from browser_use.llm.messages import ContentPartTextParam
-from browser_use.tools.registry.service import Registry
-from browser_use.utils import is_new_tab_page, match_url_with_domain_pattern
+from browser_agent.agent.message_manager.service import MessageManager
+from browser_agent.agent.views import ActionResult, AgentOutput, AgentStepInfo, MessageManagerState
+from browser_agent.browser.views import BrowserStateSummary
+from browser_agent.dom.views import SerializedDOMState
+from browser_agent.filesystem.file_system import FileSystem
+from browser_agent.llm import SystemMessage, UserMessage
+from browser_agent.llm.messages import ContentPartTextParam
+from browser_agent.tools.registry.service import Registry
+from browser_agent.utils import is_new_tab_page, match_url_with_domain_pattern
 
 
 class SensitiveParams(BaseModel):
@@ -447,7 +447,7 @@ def _make_dom_node(
 	ax_value: str | None = None,
 ):
 	"""Create a minimal EnhancedDOMTreeNode for serializer testing."""
-	from browser_use.dom.views import (
+	from browser_agent.dom.views import (
 		EnhancedAXNode,
 		EnhancedAXProperty,
 		EnhancedDOMTreeNode,
@@ -506,8 +506,8 @@ def test_password_field_value_excluded_from_dom_snapshot():
 	3. Password appears in plaintext in the LLM context
 	4. Prompt injection on a later page can exfiltrate it
 	"""
-	from browser_use.dom.serializer.serializer import DOMTreeSerializer
-	from browser_use.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
+	from browser_agent.dom.serializer.serializer import DOMTreeSerializer
+	from browser_agent.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
 
 	secret_password = 'hubble_space_telescope'
 
@@ -532,8 +532,8 @@ def test_password_field_value_excluded_even_from_html_attributes():
 	Even if the DOM attribute 'value' is set (e.g. <input type="password" value="preset">),
 	the serializer must strip it for password fields.
 	"""
-	from browser_use.dom.serializer.serializer import DOMTreeSerializer
-	from browser_use.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
+	from browser_agent.dom.serializer.serializer import DOMTreeSerializer
+	from browser_agent.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
 
 	preset_password = 'hubble_space_telescope'
 
@@ -553,8 +553,8 @@ def test_password_field_value_excluded_even_from_html_attributes():
 
 def test_text_input_value_preserved():
 	"""Non-password input values should still be included (backward compatibility)."""
-	from browser_use.dom.serializer.serializer import DOMTreeSerializer
-	from browser_use.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
+	from browser_agent.dom.serializer.serializer import DOMTreeSerializer
+	from browser_agent.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
 
 	username = 'john.doe@example.com'
 
@@ -574,8 +574,8 @@ def test_password_field_without_type_attribute():
 	An input without an explicit type attribute defaults to 'text' — its value
 	should NOT be stripped. Only explicit type="password" fields are protected.
 	"""
-	from browser_use.dom.serializer.serializer import DOMTreeSerializer
-	from browser_use.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
+	from browser_agent.dom.serializer.serializer import DOMTreeSerializer
+	from browser_agent.dom.views import DEFAULT_INCLUDE_ATTRIBUTES
 
 	value = 'some_text_value'
 

@@ -2,7 +2,7 @@ import asyncio
 import os
 import sys
 
-from browser_use.browser.profile import BrowserProfile
+from browser_agent.browser.profile import BrowserProfile
 
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from browser_use import Agent
+from browser_agent import Agent
 
 profile = BrowserProfile(keep_alive=True)
 

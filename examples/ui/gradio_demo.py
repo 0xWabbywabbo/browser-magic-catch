@@ -17,7 +17,7 @@ from rich.panel import Panel
 from rich.text import Text
 
 # Local module imports
-from browser_use import Agent, ChatOpenAI
+from browser_agent import Agent, ChatOpenAI
 
 
 @dataclass

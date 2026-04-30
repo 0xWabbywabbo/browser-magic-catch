@@ -26,7 +26,7 @@ session = await client.sessions.create(proxy_country_code="us")  # or gb, de, fr
 ### Custom Proxy (HTTP or SOCKS5)
 
 ```python
-from browser_use_sdk import CustomProxy
+from browser_agent_sdk import CustomProxy
 
 session = await client.sessions.create(
     custom_proxy=CustomProxy(
@@ -104,7 +104,7 @@ def verify_webhook(body: bytes, signature: str, timestamp: str, secret: str) -> 
 Persistent file storage across sessions (v3 API). Max 10 files per upload.
 
 ```python
-from browser_use_sdk.v3 import AsyncBrowserUse
+from browser_agent_sdk.v3 import AsyncBrowserUse
 client = AsyncBrowserUse()
 
 # Create workspace

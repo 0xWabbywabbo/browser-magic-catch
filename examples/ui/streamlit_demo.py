@@ -17,9 +17,9 @@ load_dotenv()
 
 import streamlit as st  # type: ignore
 
-from browser_use import Agent
-from browser_use.browser import BrowserSession
-from browser_use.tools.service import Tools
+from browser_agent import Agent
+from browser_agent.browser import BrowserSession
+from browser_agent.tools.service import Tools
 
 if os.name == 'nt':
 	asyncio.set_event_loop_policy(asyncio.WindowsProactorEventLoopPolicy())
@@ -28,7 +28,7 @@ if os.name == 'nt':
 # Function to get the LLM based on provider
 def get_llm(provider: str):
 	if provider == 'anthropic':
-		from browser_use.llm import ChatAnthropic
+		from browser_agent.llm import ChatAnthropic
 
 		api_key = os.getenv('ANTHROPIC_API_KEY')
 		if not api_key:
@@ -37,7 +37,7 @@ def get_llm(provider: str):
 
 		return ChatAnthropic(model='claude-3-5-sonnet-20240620', temperature=0.0)
 	elif provider == 'openai':
-		from browser_use import ChatOpenAI
+		from browser_agent import ChatOpenAI
 
 		api_key = os.getenv('OPENAI_API_KEY')
 		if not api_key:

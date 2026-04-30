@@ -103,4 +103,4 @@ import os
 os.environ["ANONYMIZED_TELEMETRY"] = "false"
 ```
 
-Zero performance impact. Source: [telemetry service](https://github.com/browser-use/browser-use/tree/main/browser_use/telemetry).
+Zero performance impact. Source: [telemetry service](https://github.com/browser-use/browser-use/tree/main/browser_agent/telemetry).

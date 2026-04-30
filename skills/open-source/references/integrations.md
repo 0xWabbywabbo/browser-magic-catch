@@ -102,7 +102,7 @@ Note: Use full path to `uvx` on macOS/Linux (run `which uvx` to find it).
 
 ### Local MCP Tools
 
-**Agent:** `retry_with_browser_use_agent` — full automation task
+**Agent:** `retry_with_browser_agent_agent` — full automation task
 
 **Direct Control:**
 - `browser_navigate` — Go to URL

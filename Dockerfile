@@ -189,7 +189,7 @@ RUN --mount=type=cache,target=/root/.cache,sharing=locked,id=cache-$TARGETARCH$T
      echo "[+] Installing browser-magic-catch pip library from source..." \
      && ( \
         uv sync --all-extras --locked --no-dev \
-        && python -c "import browser_use; print('browser-magic-catch installed successfully')" \
+        && python -c "import browser_agent; print('browser-magic-catch installed successfully')" \
         && echo -e '\n\n' \
      ) | tee -a /VERSION.txt
 

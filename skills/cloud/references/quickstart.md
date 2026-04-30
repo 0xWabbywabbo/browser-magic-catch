@@ -28,7 +28,7 @@ pip install browser-use-sdk
 ```
 
 ```python
-from browser_use_sdk import BrowserUse
+from browser_agent_sdk import BrowserUse
 client = BrowserUse()  # Uses BROWSER_USE_API_KEY env var
 ```
 

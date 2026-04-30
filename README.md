@@ -29,7 +29,7 @@
 <img width="100" height="1" alt="">
 <a href="https://github.com/browser-use/browser-use"><img src="https://media.browser-use.tools/badges/github" alt="Github Stars"></a>
 <img width="4" height="1" alt="">
-<a href="https://x.com/intent/user?screen_name=browser_use"><img src="https://media.browser-use.tools/badges/twitter" alt="Twitter"></a>
+<a href="https://x.com/intent/user?screen_name=browser_agent"><img src="https://media.browser-use.tools/badges/twitter" alt="Twitter"></a>
 <img width="4" height="1" alt="">
 <a href="https://link.browser-use.com/discord"><img src="https://media.browser-use.tools/badges/discord" alt="Discord"></a>
 <img width="4" height="1" alt="">
@@ -65,9 +65,9 @@ BROWSER_USE_API_KEY=your-key
 
 **3. Run your first agent:**
 ```python
-from browser_use import Agent, Browser, ChatBrowserUse
-# from browser_use import ChatGoogle  # ChatGoogle(model='gemini-3-flash-preview')
-# from browser_use import ChatAnthropic  # ChatAnthropic(model='claude-sonnet-4-6')
+from browser_agent import Agent, Browser, ChatBrowserUse
+# from browser_agent import ChatGoogle  # ChatGoogle(model='gemini-3-flash-preview')
+# from browser_agent import ChatAnthropic  # ChatAnthropic(model='claude-sonnet-4-6')
 import asyncio
 
 async def main():
@@ -153,7 +153,7 @@ https://github.com/user-attachments/assets/ac34f75c-057a-43ef-ad06-5b2c9d42bf06
 uvx browser-magic-catch init --template default
 ```
 
-This creates a `browser_use_default.py` file with a working example. Available templates:
+This creates a `browser_agent_default.py` file with a working example. Available templates:
 - `default` - Minimal setup to get started quickly
 - `advanced` - All configuration options with detailed comments
 - `tools` - Examples of custom tools and extending the agent
@@ -178,7 +178,7 @@ browser-magic-catch screenshot page.png         # Take screenshot
 browser-magic-catch close                       # Close browser
 ```
 
-The CLI keeps the browser running between commands for fast iteration. See [CLI docs](browser_use/skill_cli/README.md) for all commands.
+The CLI keeps the browser running between commands for fast iteration. See [CLI docs](browser_agent/skill_cli/README.md) for all commands.
 
 ### Claude Code Skill
 
@@ -227,7 +227,7 @@ If you want the best default speed/accuracy, we still recommend the newer hosted
 Yes! You can add custom tools to extend the agent's capabilities:
 
 ```python
-from browser_use import Tools
+from browser_agent import Tools
 
 tools = Tools()
 

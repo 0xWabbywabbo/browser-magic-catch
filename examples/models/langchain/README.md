@@ -7,7 +7,7 @@ This directory contains example of how to still use Langchain models with the ne
 ```python
 from langchain_openai import ChatOpenAI
 
-from browser_use import Agent
+from browser_agent import Agent
 from .chat import ChatLangchain
 
 async def main():

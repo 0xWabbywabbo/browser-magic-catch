@@ -195,7 +195,7 @@ Same pattern with asyncio polling:
 
 ```python
 import asyncio
-from browser_use_sdk.v3 import AsyncBrowserUse
+from browser_agent_sdk.v3 import AsyncBrowserUse
 
 async def main():
     client = AsyncBrowserUse()

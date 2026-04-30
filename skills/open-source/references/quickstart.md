@@ -39,7 +39,7 @@ ANTHROPIC_API_KEY=
 ### ChatBrowserUse (Recommended — fastest, cheapest, highest accuracy)
 
 ```python
-from browser_use import Agent, ChatBrowserUse
+from browser_agent import Agent, ChatBrowserUse
 from dotenv import load_dotenv
 import asyncio
 
@@ -57,7 +57,7 @@ if __name__ == "__main__":
 ### Google Gemini
 
 ```python
-from browser_use import Agent, ChatGoogle
+from browser_agent import Agent, ChatGoogle
 from dotenv import load_dotenv
 import asyncio
 
@@ -75,7 +75,7 @@ if __name__ == "__main__":
 ### OpenAI
 
 ```python
-from browser_use import Agent, ChatOpenAI
+from browser_agent import Agent, ChatOpenAI
 from dotenv import load_dotenv
 import asyncio
 
@@ -93,7 +93,7 @@ if __name__ == "__main__":
 ### Anthropic
 
 ```python
-from browser_use import Agent, ChatAnthropic
+from browser_agent import Agent, ChatAnthropic
 from dotenv import load_dotenv
 import asyncio
 
@@ -119,8 +119,8 @@ The `@sandbox` decorator is the easiest way to deploy to production. The agent r
 ### Basic Deployment
 
 ```python
-from browser_use import Browser, sandbox, ChatBrowserUse
-from browser_use.agent.service import Agent
+from browser_agent import Browser, sandbox, ChatBrowserUse
+from browser_agent.agent.service import Agent
 import asyncio
 
 @sandbox()
@@ -171,7 +171,7 @@ async def authenticated_task(browser: Browser):
 ### Event Callbacks
 
 ```python
-from browser_use.sandbox import BrowserCreatedData, LogData, ResultData, ErrorData
+from browser_agent.sandbox import BrowserCreatedData, LogData, ResultData, ErrorData
 
 @sandbox(
     cloud_profile_id='your-profile-id',

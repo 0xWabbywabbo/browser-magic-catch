@@ -17,10 +17,10 @@ import asyncio
 import pytest
 from pytest_httpserver import HTTPServer
 
-from browser_use.agent.views import ActionResult
-from browser_use.browser import BrowserSession
-from browser_use.browser.profile import BrowserProfile
-from browser_use.tools.service import Tools
+from browser_agent.agent.views import ActionResult
+from browser_agent.browser import BrowserSession
+from browser_agent.browser.profile import BrowserProfile
+from browser_agent.tools.service import Tools
 
 
 @pytest.fixture(scope='session')

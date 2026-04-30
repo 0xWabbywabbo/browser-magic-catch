@@ -42,8 +42,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-from browser_use.browser import BrowserProfile
-from browser_use.llm import ChatGoogle
+from browser_agent.browser import BrowserProfile
+from browser_agent.llm import ChatGoogle
 from examples.integrations.discord.discord_api import DiscordBot
 
 # load credentials from environment variables

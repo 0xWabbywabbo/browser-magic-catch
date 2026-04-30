@@ -14,7 +14,7 @@
 ## Basic Usage
 
 ```python
-from browser_use import Agent, ChatBrowserUse
+from browser_agent import Agent, ChatBrowserUse
 
 agent = Agent(
     task="Search for latest news about AI",

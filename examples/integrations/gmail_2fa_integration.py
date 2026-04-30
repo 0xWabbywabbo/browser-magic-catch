@@ -23,14 +23,14 @@ import sys
 
 from dotenv import load_dotenv
 
-# Add the parent directory to the path so we can import browser_use
+# Add the parent directory to the path so we can import browser_agent
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 load_dotenv()
 
-from browser_use import Agent, ChatOpenAI, Tools
-from browser_use.config import CONFIG
-from browser_use.integrations.gmail import GmailService, register_gmail_actions
+from browser_agent import Agent, ChatOpenAI, Tools
+from browser_agent.config import CONFIG
+from browser_agent.integrations.gmail import GmailService, register_gmail_actions
 
 
 class GmailGrantManager:

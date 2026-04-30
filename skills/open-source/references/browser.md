@@ -12,7 +12,7 @@
 ## Basic Usage
 
 ```python
-from browser_use import Agent, Browser, ChatBrowserUse
+from browser_agent import Agent, Browser, ChatBrowserUse
 
 browser = Browser(
     headless=False,
@@ -225,7 +225,7 @@ browser = Browser(cdp_url="http://remote-server:9222")
 ### With Proxy
 
 ```python
-from browser_use.browser import ProxySettings
+from browser_agent.browser import ProxySettings
 
 browser = Browser(
     proxy=ProxySettings(

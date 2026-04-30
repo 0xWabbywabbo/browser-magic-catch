@@ -4,7 +4,7 @@ description: >
   Documentation reference for writing Python code using the browser-magic-catch
   open-source library. Use this skill whenever the user needs help with
   Agent, Browser, or Tools configuration, is writing code that imports
-  from browser_use, asks about @sandbox deployment, supported LLM models,
+  from browser_agent, asks about @sandbox deployment, supported LLM models,
   Actor API, custom tools, lifecycle hooks, MCP server setup, or
   monitoring/observability with Laminar or OpenLIT. Also trigger for
   questions about browser-magic-catch installation, prompting strategies, or

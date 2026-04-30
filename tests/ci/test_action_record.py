@@ -20,9 +20,9 @@ try:
 except ImportError:
 	IMAGEIO_AVAILABLE = False
 
-from browser_use.browser.events import NavigateToUrlEvent
-from browser_use.browser.profile import BrowserProfile
-from browser_use.browser.session import BrowserSession
+from browser_agent.browser.events import NavigateToUrlEvent
+from browser_agent.browser.profile import BrowserProfile
+from browser_agent.browser.session import BrowserSession
 
 pytestmark = pytest.mark.skipif(
 	not IMAGEIO_AVAILABLE,
@@ -114,8 +114,8 @@ async def test_on_browser_connected_degrades_gracefully_when_recording_fails(
 ):
 	"""If start_recording() raises (e.g. missing [video] deps), profile-driven recording
 	must degrade to a warning instead of breaking BrowserSession startup (see PR #4710 review)."""
-	from browser_use.browser.events import BrowserConnectedEvent
-	from browser_use.browser.watchdogs import recording_watchdog as rw_mod
+	from browser_agent.browser.events import BrowserConnectedEvent
+	from browser_agent.browser.watchdogs import recording_watchdog as rw_mod
 
 	watchdog = browser_session._recording_watchdog
 	assert watchdog is not None
@@ -159,7 +159,7 @@ async def test_profile_record_video_dir_still_works(page_url: str, tmp_path: Pat
 
 def test_cli_argparse_record_start_stop():
 	"""`browser-magic-catch record start <path>` and `record stop` parse correctly."""
-	from browser_use.skill_cli.main import build_parser
+	from browser_agent.skill_cli.main import build_parser
 
 	parser = build_parser()
 
@@ -179,6 +179,6 @@ def test_cli_argparse_record_start_stop():
 
 def test_cli_record_is_routed_to_browser_handler():
 	"""Daemon dispatch should route 'record' to browser.handle()."""
-	from browser_use.skill_cli.commands import browser as browser_cmd
+	from browser_agent.skill_cli.commands import browser as browser_cmd
 
 	assert 'record' in browser_cmd.COMMANDS

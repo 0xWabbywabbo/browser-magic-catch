@@ -30,11 +30,11 @@ Same package as v2, different import path:
 
 ```python
 # Python (async — recommended)
-from browser_use_sdk.v3 import AsyncBrowserUse
+from browser_agent_sdk.v3 import AsyncBrowserUse
 client = AsyncBrowserUse()  # Uses BROWSER_USE_API_KEY env var
 
 # Python (sync)
-from browser_use_sdk.v3 import BrowserUse
+from browser_agent_sdk.v3 import BrowserUse
 client = BrowserUse()
 ```
 
@@ -215,7 +215,7 @@ await client.sessions.stop(session_id, strategy="session") # destroy
 ## Error Handling
 
 ```python
-from browser_use_sdk.v3 import AsyncBrowserUse, BrowserUseError
+from browser_agent_sdk.v3 import AsyncBrowserUse, BrowserUseError
 
 try:
     result = await client.run("Do something")

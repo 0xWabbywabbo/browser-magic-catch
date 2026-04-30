@@ -1,8 +1,8 @@
 """Tests for step budget warning injection (IMP-7a)."""
 
-from browser_use.agent.service import Agent
-from browser_use.agent.views import AgentStepInfo
-from browser_use.llm.messages import UserMessage
+from browser_agent.agent.service import Agent
+from browser_agent.agent.views import AgentStepInfo
+from browser_agent.llm.messages import UserMessage
 from tests.ci.conftest import create_mock_llm
 
 

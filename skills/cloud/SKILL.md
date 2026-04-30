@@ -48,8 +48,8 @@ Read the relevant file based on what the user needs.
 - Get API key: https://cloud.browser-use.com/new-api-key
 - Set env var: `BROWSER_USE_API_KEY=<key>`
 - Cloud SDK: `uv pip install browser-use-sdk` (Python) or `npm install browser-use-sdk` (TypeScript)
-- Python v2: `from browser_use_sdk import AsyncBrowserUse`
-- Python v3: `from browser_use_sdk.v3 import AsyncBrowserUse`
+- Python v2: `from browser_agent_sdk import AsyncBrowserUse`
+- Python v3: `from browser_agent_sdk.v3 import AsyncBrowserUse`
 - TypeScript v2: `import { BrowserUse } from "browser-use-sdk"`
 - TypeScript v3: `import { BrowserUse } from "browser-use-sdk/v3"`
 - CDP WebSocket: `wss://connect.browser-use.com?apiKey=KEY&proxyCountryCode=us`

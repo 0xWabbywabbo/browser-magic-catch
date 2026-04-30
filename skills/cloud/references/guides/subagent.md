@@ -76,7 +76,7 @@ browser-magic-catch cloud v2 POST /tasks '{
 **For:** LangChain, CrewAI, AutoGen, PydanticAI, Semantic Kernel, or custom Python agents. Uses the Cloud SDK — no local browser needed.
 
 ```python
-from browser_use_sdk import AsyncBrowserUse
+from browser_agent_sdk import AsyncBrowserUse
 from pydantic import BaseModel
 
 client = AsyncBrowserUse()
@@ -166,7 +166,7 @@ The agent gets a `browser_task` tool. It calls it with a task description, gets 
 
 ### Local MCP (free, open-source)
 
-The `retry_with_browser_use_agent` tool delegates an entire task to the local Agent:
+The `retry_with_browser_agent_agent` tool delegates an entire task to the local Agent:
 
 ```bash
 uvx --from 'browser-magic-catch[cli]' browser-magic-catch --mcp
@@ -214,7 +214,7 @@ Or use webhooks for event-driven workflows (see `../features.md`).
 ### Error handling
 
 ```python
-from browser_use_sdk import AsyncBrowserUse, BrowserUseError
+from browser_agent_sdk import AsyncBrowserUse, BrowserUseError
 
 try:
     result = await client.run(task, max_cost_usd=0.10)
